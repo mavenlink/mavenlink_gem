@@ -18,6 +18,8 @@ describe Mavenlink::ExpenseBudget, stub_requests: true, type: :model do
     it { is_expected.to respond_to :markup_type }
     it { is_expected.to respond_to :quantity }
     it { is_expected.to respond_to :story_id }
+    it { is_expected.to respond_to :project_service_id }
+    it { is_expected.to respond_to :service_id }
     it { is_expected.to respond_to :title }
     it { is_expected.to respond_to :workspace_id }
     it { is_expected.to respond_to :external_reference_ids }
@@ -27,7 +29,7 @@ describe Mavenlink::ExpenseBudget, stub_requests: true, type: :model do
     let(:subject) { described_class.create_attributes }
 
     it "includes expected attributes" do
-      is_expected.to match_array(%w[billable burns_budget cost_per_unit_in_subunits description expected_by fixed_fee markup_per_unit_in_subunits markup_percentage markup_type quantity story_id title workspace_id external_reference])
+      is_expected.to match_array(%w[billable burns_budget cost_per_unit_in_subunits description expected_by fixed_fee markup_per_unit_in_subunits markup_percentage markup_type quantity project_service_id service_id story_id title workspace_id external_reference])
     end
   end
 
@@ -35,7 +37,7 @@ describe Mavenlink::ExpenseBudget, stub_requests: true, type: :model do
     let(:subject) { described_class.update_attributes }
 
     it "includes expected attributes" do
-      is_expected.to match_array(%w[billable burns_budget cost_per_unit_in_subunits description expected_by fixed_fee markup_per_unit_in_subunits markup_percentage markup_type quantity story_id title external_reference])
+      is_expected.to match_array(%w[billable burns_budget cost_per_unit_in_subunits description expected_by fixed_fee markup_per_unit_in_subunits markup_percentage markup_type quantity project_service_id service_id story_id title external_reference])
     end
   end
 end
