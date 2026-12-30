@@ -280,17 +280,23 @@ billing_milestones:
     - invoice_id
     - invoice_ids
     - story_id
+    - project_service_id
+    - service_id
   create_attributes:
     - title
     - date_to_invoice
     - amount_in_cents
     - workspace_id
     - story_id
+    - project_service_id
+    - service_id
     - external_reference
   update_attributes:
     - title
     - date_to_invoice
     - amount_in_cents
+    - project_service_id
+    - service_id
     - external_reference
   associations:
     workspace:
@@ -738,6 +744,8 @@ expense_budgets:
     - markup_type
     - quantity
     - story_id
+    - project_service_id
+    - service_id
     - title
     - workspace_id
   create_attributes:
@@ -753,6 +761,8 @@ expense_budgets:
     - markup_type
     - quantity
     - story_id
+    - project_service_id
+    - service_id
     - title
     - workspace_id
   update_attributes:
@@ -768,6 +778,8 @@ expense_budgets:
     - markup_type
     - quantity
     - story_id
+    - project_service_id
+    - service_id
     - title
   associations:
     workspace:
@@ -1780,6 +1792,61 @@ roles:
       foreign_key: external_reference_ids
       collection: external_references
 
+services:
+  attributes:
+    - id
+    - name
+    - description
+    - external_reference_id
+    - revenue_recognition_method_name
+    - archived
+    - created_at
+    - updated_at
+    - external_reference_ids
+  create_attributes:
+    - name
+    - description
+    - external_reference_id
+    - revenue_recognition_method_name
+    - archived
+    - external_reference
+  update_attributes:
+    - name
+    - description
+    - external_reference_id
+    - revenue_recognition_method_name
+    - archived
+    - external_reference
+  associations:
+    external_references:
+      foreign_key: external_reference_ids
+      collection: external_references
+
+project_services:
+  attributes:
+    - id
+    - workspace_id
+    - service_id
+    - name
+    - amount_in_cents
+    - created_at
+    - updated_at
+    - external_reference_ids
+  create_attributes:
+    - workspace_id
+    - service_id
+    - name
+    - amount_in_cents
+    - external_reference
+  update_attributes:
+    - name
+    - amount_in_cents
+    - external_reference
+  associations:
+    external_references:
+      foreign_key: external_reference_ids
+      collection: external_references
+
 saml_identities:
   attributes:
     - id
@@ -2057,6 +2124,8 @@ stories: # tasks
   attributes:
     - id # the internal story id
     - workspace_id # the internal id for the workspace of the story
+    - project_service_id
+    - service_id
     - parent_id # the internal story id of a story's parent story (only for sub-stories)
     - billable # whether or not the task is billable
     - title # the title of the story
@@ -2138,6 +2207,8 @@ stories: # tasks
     - time_trackable
     - project_plan
     - assignments
+    - project_service_id
+    - service_id
     - external_reference
   update_attributes:
     - title # (required) the title of the story # max 200 characters
@@ -2161,6 +2232,8 @@ stories: # tasks
     - priority # the integer value of the priority for a task
     - time_trackable
     - assignments
+    - project_service_id
+    - service_id
     - external_reference
 
 story_allocation_days:
